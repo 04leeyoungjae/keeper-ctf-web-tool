@@ -1,0 +1,411 @@
+{
+  "framework": "express",
+  "supported": true,
+  "service_count": 4,
+  "route_count": 12,
+  "services": [
+    {
+      "name": "app",
+      "path": "challenge/MEMO/app"
+    },
+    {
+      "name": "bot",
+      "path": "challenge/MEMO/bot"
+    },
+    {
+      "name": "db",
+      "path": "challenge/MEMO/db"
+    },
+    {
+      "name": "nginx",
+      "path": "challenge/MEMO/nginx"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_0",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "handler": "login",
+      "file": "app/src/api/auth/auth.controller.ts",
+      "line_start": 11,
+      "line_end": 31,
+      "path_params": [],
+      "inputs": {
+        "query": [],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "login_surface",
+        "state_change_surface"
+      ],
+      "summary": "POST /auth/login | risks: login_surface, state_change_surface"
+    },
+    {
+      "id": "route_1",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/auth/register",
+      "methods": [
+        "POST"
+      ],
+      "handler": "register",
+      "file": "app/src/api/auth/auth.controller.ts",
+      "line_start": 25,
+      "line_end": 31,
+      "path_params": [],
+      "inputs": {
+        "query": [],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "login_surface",
+        "state_change_surface"
+      ],
+      "summary": "POST /auth/register | risks: login_surface, state_change_surface"
+    },
+    {
+      "id": "route_2",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/image/",
+      "methods": [
+        "GET"
+      ],
+      "handler": "getImage",
+      "file": "app/src/api/image/image.controller.ts",
+      "line_start": 10,
+      "line_end": 35,
+      "path_params": [],
+      "inputs": {
+        "query": [
+          "filename"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": true,
+        "signals": [
+          "admin_gate_signal",
+          "guard_auth_signal"
+        ]
+      },
+      "sinks": [],
+      "risk_tags": [],
+      "summary": "GET /image/ | inputs: query=filename | auth: admin_gate_signal, guard_auth_signal"
+    },
+    {
+      "id": "route_3",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/image/admin",
+      "methods": [
+        "GET"
+      ],
+      "handler": "UseGuards",
+      "file": "app/src/api/image/image.controller.ts",
+      "line_start": 23,
+      "line_end": 41,
+      "path_params": [],
+      "inputs": {
+        "query": [
+          "filename"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": true,
+        "signals": [
+          "admin_gate_signal",
+          "guard_auth_signal"
+        ]
+      },
+      "sinks": [],
+      "risk_tags": [
+        "sensitive_route"
+      ],
+      "summary": "GET /image/admin | inputs: query=filename | auth: admin_gate_signal, guard_auth_signal | risks: sensitive_route"
+    },
+    {
+      "id": "route_4",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/",
+      "methods": [
+        "GET"
+      ],
+      "handler": "getAllMemoByAuthor",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 12,
+      "line_end": 37,
+      "path_params": [],
+      "inputs": {
+        "query": [
+          "id"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [],
+      "summary": "GET /memo/ | inputs: query=id"
+    },
+    {
+      "id": "route_5",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/",
+      "methods": [
+        "POST"
+      ],
+      "handler": "createMemo",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 19,
+      "line_end": 44,
+      "path_params": [],
+      "inputs": {
+        "query": [
+          "id"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "state_change_surface"
+      ],
+      "summary": "POST /memo/ | inputs: query=id | risks: state_change_surface"
+    },
+    {
+      "id": "route_6",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/:id",
+      "methods": [
+        "GET"
+      ],
+      "handler": "getMemoById",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 29,
+      "line_end": 54,
+      "path_params": [
+        "id"
+      ],
+      "inputs": {
+        "query": [
+          "id"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [],
+      "summary": "GET /memo/:id | inputs: query=id"
+    },
+    {
+      "id": "route_7",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/:id/view",
+      "methods": [
+        "POST"
+      ],
+      "handler": "incrementViews",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 39,
+      "line_end": 62,
+      "path_params": [
+        "id"
+      ],
+      "inputs": {
+        "query": [
+          "id",
+          "uuid"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "state_change_surface"
+      ],
+      "summary": "POST /memo/:id/view | inputs: query=id,uuid | risks: state_change_surface"
+    },
+    {
+      "id": "route_8",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/:id/share",
+      "methods": [
+        "POST"
+      ],
+      "handler": "shareMemo",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 46,
+      "line_end": 62,
+      "path_params": [
+        "id"
+      ],
+      "inputs": {
+        "query": [
+          "id",
+          "uuid"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "state_change_surface"
+      ],
+      "summary": "POST /memo/:id/share | inputs: query=id,uuid | risks: state_change_surface"
+    },
+    {
+      "id": "route_9",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/memo/shared/:uuid",
+      "methods": [
+        "GET"
+      ],
+      "handler": "getSharedMemo",
+      "file": "app/src/api/memo/memo.controller.ts",
+      "line_start": 56,
+      "line_end": 62,
+      "path_params": [
+        "uuid"
+      ],
+      "inputs": {
+        "query": [
+          "uuid"
+        ],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [],
+      "summary": "GET /memo/shared/:uuid | inputs: query=uuid"
+    },
+    {
+      "id": "route_10",
+      "service": "app",
+      "framework": "nestjs",
+      "path": "/user/",
+      "methods": [
+        "GET"
+      ],
+      "handler": "getUserInfo",
+      "file": "app/src/api/user/user.controller.ts",
+      "line_start": 15,
+      "line_end": 27,
+      "path_params": [],
+      "inputs": {
+        "query": [],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [],
+      "summary": "GET /user/"
+    },
+    {
+      "id": "route_11",
+      "service": "bot",
+      "framework": "express",
+      "path": "/report",
+      "methods": [
+        "POST"
+      ],
+      "handler": "app.post",
+      "file": "bot/src/index.js",
+      "line_start": 63,
+      "line_end": 80,
+      "path_params": [],
+      "inputs": {
+        "query": [],
+        "form": [],
+        "json": [],
+        "cookies": [],
+        "headers": []
+      },
+      "auth": {
+        "required": false,
+        "signals": []
+      },
+      "sinks": [],
+      "risk_tags": [
+        "url_interaction_surface",
+        "state_change_surface"
+      ],
+      "summary": "POST /report | risks: url_interaction_surface, state_change_surface"
+    }
+  ]
+}
